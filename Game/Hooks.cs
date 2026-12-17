@@ -3,6 +3,7 @@
 // line in the log instead of crashing the game.
 using Keen.Game2.Simulation.WorldObjects.Characters;
 using Keen.VRage.DCS.Scenes;
+using GreensUtil;
 using SE2Core;
 
 namespace StayCrouched.Game;
@@ -38,7 +39,7 @@ internal static class Hooks
     public static void Tick() => Main.Run(() =>
     {
         // No server means the world was closed (or we are a multiplayer guest): forget everyone.
-        if (Sessions.Server == null)
+        if (Greens.Server == null)
             CrouchKeeper.Reset();
     });
 

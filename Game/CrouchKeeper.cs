@@ -4,6 +4,7 @@ using Keen.Game2.Simulation.WorldObjects.Characters;
 using Keen.VRage.DCS.Components;
 using Keen.VRage.DCS.Scenes;
 using Keen.VRage.Physics.Character;
+using GreensUtil;
 using SE2Core;
 
 namespace StayCrouched.Game;
@@ -62,8 +63,9 @@ internal static class CrouchKeeper
     /// <summary>Scene.Tick postfix, every scene; acts only on the in-process server scene.</summary>
     public static void OnSceneTick(Scene scene)
     {
-        // Crouch is decided on the server, so only the server's scene matters.
-        var server = Sessions.Server;
+        // Crouch is decided on the server, so only the server's scene matters. greensutil keeps the
+        // current server session (single player / hosting; null when there is none).
+        var server = Greens.Server;
         if (server == null || !ReferenceEquals(scene, server.Scene))
             return;
 
